@@ -1,0 +1,33 @@
+# Your Hawkline key goes in .env (see .env.example).
+
+language = "fr"   # "fr" or "en": voice, reply language and filler phrases. One run: uv run agent.py --lang en
+verbose = false   # latency of every step + every tool call's input and output. One run: uv run agent.py -v
+
+[keys]
+# pynput names (alt_r, cmd_r, ctrl_r, f8...) or a single character. Defaults: right Alt to talk,
+# right Cmd to reset on a Mac, right Ctrl elsewhere.
+# talk = "alt_r"    # hold to talk, release to send
+# reset = "cmd_r"   # tap alone to clear the conversation
+
+[hawkline]
+mode = "mcp"      # "mcp" or "rest": same tools, same plan
+tools = []        # allowlist of tool names; empty = every tool your plan has
+
+[llm]
+# Any OpenAI-compatible server: Ollama, LM Studio (http://localhost:1234/v1), llama.cpp (http://localhost:8080/v1)
+base_url = "http://localhost:11434/v1"
+model = "qwen3.6:35b-a3b"
+temperature = 0.3
+# Sent as-is in every request: no thinking (much faster replies), keep the model loaded between questions
+extra = { reasoning_effort = "none", keep_alive = "1h" }
+
+[stt]
+# Any onnx-asr model: "nemo-parakeet-tdt-0.6b-v3" (25 European languages incl. French, fastest),
+# "onnx-community/whisper-large-v3-turbo" (99 languages), "whisper-base" (small, for slow laptops)
+model = "nemo-parakeet-tdt-0.6b-v3"
+
+[tts]
+# voice and lang follow `language`; set them to override (Kokoro voices: af_heart, am_michael, bf_emma, ff_siwis...)
+# voice = "ff_siwis"
+# lang = "fr-fr"
+speed = 1.1
